@@ -627,14 +627,18 @@ class AutoModule:
         if args.base:
             self.base = args.base
 
-        self.baseUnderscore = self.base.replace('.', '_')
-        self.moduleUnderscore = self.module.replace('.', '_')
-        self.baseLockPrefix = self.baseUnderscore.upper()
-        self.moduleLockPrefix = self.moduleUnderscore.upper()
-        self.baseNameSpace = self.base.title().replace('.', '\\')
-        self.moduleNameSpace = self.module.title().replace('.', '\\')
-        self.baseNameSpaceDouble = self.base.title().replace('.', '\\\\')
-        self.moduleNameSpaceDouble = self.module.title().replace('.', '\\\\')
+        self.baseUnderscore = self.base.replace('.', '_') # lyrmin.base > lyrmin_base
+        self.moduleUnderscore = self.module.replace('.', '_') # vendor.module > vendor_module
+        self.baseDash = self.base.replace('.', '-') # lyrmin.base > lyrmin-base
+        self.moduleDash = self.module.replace('.', '-') # vendor.module > vendor-module
+        self.baseLockPrefix = self.baseUnderscore.upper() # lyrmin_base > LYRMIN_BASE
+        self.moduleLockPrefix = self.moduleUnderscore.upper() # vendor_module > VENDOR_MODULE
+        self.baseCamelUpper = self.base.title().replace('.', '') # lyrmin.base > LyrminBase
+        self.moduleCamelUpper = self.module.title().replace('.', '') # vendor.module > VendorModule
+        self.baseNameSpace = self.base.title().replace('.', '\\') # lyrmin.base > Lyrmin\Base
+        self.moduleNameSpace = self.module.title().replace('.', '\\') # vendor.module > Vendor\Module
+        self.baseNameSpaceDouble = self.base.title().replace('.', '\\\\') # lyrmin.base > Lyrmin\\Base
+        self.moduleNameSpaceDouble = self.module.title().replace('.', '\\\\') # vendor.module > Vendor\\Module
 
         self.date = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
 
@@ -752,7 +756,7 @@ class AutoModule:
                     print(self.lang.RENAME % (
                         re.sub(r'~^' + self.base + os.sep + '~', '', oldPath),
                         re.sub(r'~^' + self.base + os.sep + '~', '', newPath))
-                          )
+                    )
                     os.rename(oldPath, newPath)
 
             print(self.lang.RENAME % (self.base, self.module))
@@ -762,8 +766,8 @@ class AutoModule:
             return False
 
         # Замена текста в файлах
-        arFind = [self.base, self.baseUnderscore, self.baseLockPrefix, self.baseNameSpace, self.baseNameSpaceDouble]
-        arReplace = [self.module, self.moduleUnderscore, self.moduleLockPrefix, self.moduleNameSpace,
+        arFind = [self.base, self.baseUnderscore, self.baseDash, self.baseLockPrefix, self.baseCamelUpper, self.baseNameSpace, self.baseNameSpaceDouble]
+        arReplace = [self.module, self.moduleUnderscore, self.moduleDash, self.moduleLockPrefix, self.moduleCamelUpper, self.moduleNameSpace,
                      self.moduleNameSpaceDouble]
 
         if not os.path.exists(self.module):
