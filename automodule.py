@@ -729,7 +729,7 @@ class AutoModule:
         # Загрузка репозитория с основой модуля
         try:
             print(self.lang.MODULE_DOWNLOADING)
-            subprocess.run(['git', 'clone', 'https://lyrmin@bitbucket.org/lyrmin/lyrmin.base.git'], check=True, shell=True)
+            subprocess.run(['git', 'clone', 'https://gitverse.ru/lyrmin/lyrmin.base.git'], check=True, shell=True)
         except subprocess.CalledProcessError as error:
             if (error.returncode == 1):
                 print(self.lang.GIT_INSTALLATION_ERROR)
